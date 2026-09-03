@@ -1,0 +1,22 @@
+{
+  "name": "backmarket-returns",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gleicht Back-Market-Retouren anhand der IMEI gegen den JTL-Wareneingang ab.",
+  "bin": {
+    "bm-returns": "./bin/bm-returns.mjs"
+  },
+  "scripts": {
+    "probe": "node bin/bm-returns.mjs probe",
+    "returns": "node bin/bm-returns.mjs returns",
+    "check": "node bin/bm-returns.mjs check",
+    "discover": "node bin/bm-returns.mjs jtl:discover"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "mssql": "^12.0.0"
+  }
+}

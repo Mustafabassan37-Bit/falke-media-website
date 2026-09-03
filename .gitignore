@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tool dependencies (auch in Unterordnern)
+node_modules/
+
+# Konfigurationsvorlagen sind kein Secret
+!.env.example

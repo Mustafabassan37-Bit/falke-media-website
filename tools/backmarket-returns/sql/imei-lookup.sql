@@ -1,0 +1,36 @@
+-- ============================================================================
+-- JTL-Wareneingangspruefung fuer Retouren-IMEIs
+-- ============================================================================
+-- Diese Datei ist bewusst noch ein PLATZHALTER: die Tabellennamen fuer
+-- Retouren und Seriennummern unterscheiden sich zwischen den JTL-Wawi-
+-- Versionen. Solange das Wort PLATZHALTER hier steht, benutzt
+-- `bm-returns check` automatisch die dynamische Spaltensuche (siehe README).
+--
+-- Vorgehen, um die Abfrage festzuziehen:
+--   1. npm run discover                        -> Retouren-/Seriennummern-Tabellen
+--   2. node bin/bm-returns.mjs jtl:find <imei> -> zeigt die konkrete Spalte
+--   3. Abfrage unten anpassen, diesen Block samt Wort PLATZHALTER loeschen
+--
+-- Vertrag der Abfrage:
+--   Eingabe : @imeis  (NVARCHAR(MAX), kommaseparierte IMEI-Liste)
+--   Ausgabe : eine Zeile je gefundener IMEI, Pflichtspalte `imei`.
+--             Optional ausgewertet werden:
+--               eingegangen (BIT/INT), eingang_datum (DATETIME),
+--               status (NVARCHAR), referenz (NVARCHAR), artikel (NVARCHAR)
+-- ============================================================================
+
+-- Beispielgeruest (an die eigene Wawi anpassen):
+--
+-- SELECT
+--     s.cSeriennummer                AS imei,
+--     CAST(1 AS BIT)                 AS eingegangen,
+--     r.dErstellt                    AS eingang_datum,
+--     r.nStatus                      AS status,
+--     r.cRetoureNr                   AS referenz,
+--     a.cArtNr                       AS artikel
+-- FROM STRING_SPLIT(@imeis, ',') AS input
+-- JOIN dbo.tRMRetourePos AS s ON s.cSeriennummer = input.value
+-- JOIN dbo.tRMRetoure    AS r ON r.kRMRetoure    = s.kRMRetoure
+-- LEFT JOIN dbo.tArtikel AS a ON a.kArtikel      = s.kArtikel;
+
+SELECT CAST(NULL AS NVARCHAR(32)) AS imei WHERE 1 = 0;
